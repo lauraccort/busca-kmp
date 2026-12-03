@@ -1,0 +1,22 @@
+serie,rotulo,padrao,m,N,arquivos,z,categoria,naive_pre,naive_busca,kmp_pre,kmp_busca,naive_total,kmp_total,razao_naive_kmp,mesmas_ocorrencias
+m,linha real (def),'d',1,4655144,532,85436,frequente,0,4655144,0,4655144,4655144,4655144,1.0,True
+m,linha real (def),'de',2,4655144,532,20331,frequente,0,4740060,1,4720249,4740060,4720250,1.004,True
+m,linha real (def),'def ',4,4655144,532,4638,frequente,0,4766860,3,4735940,4766860,4735943,1.007,True
+m,linha real (def),'def get_',8,4655144,532,145,frequente,0,4769974,7,4740433,4769974,4740440,1.006,True
+m,linha real (def),'def get_send_fil',16,4655144,532,4,raro,0,4765866,16,4740501,4765866,4740517,1.005,True
+m,linha real (def),"'def get_send_file_max_age(self, '",32,4655144,532,4,raro,0,4757550,32,4740243,4757550,4740275,1.004,True
+m,linha real (def),"'def get_send_file_max_age(self, filename: str | None) -> int | N'",64,4655144,532,2,raro,0,4741475,64,4739320,4741475,4739384,1.0,True
+m,espaços,' ',1,4655144,532,704097,frequente,0,4655144,0,4655144,4655144,4655144,1.0,True
+m,espaços,'  ',2,4655144,532,341630,frequente,0,5358721,1,5017611,5358721,5017612,1.068,True
+m,espaços,'    ',4,4655144,532,228402,frequente,0,5982892,3,5130837,5982892,5130840,1.166,True
+m,espaços,'        ',8,4655144,532,87894,frequente,0,6646441,7,5271345,6646441,5271352,1.261,True
+m,espaços,'                ',16,4655144,532,10754,frequente,0,6957238,15,5348416,6957238,5348431,1.301,True
+m,espaços,'                                ',32,4655144,532,1031,frequente,0,7005448,31,5357872,7005448,5357903,1.307,True
+m,espaços,'                                                                ',64,4655144,532,259,frequente,0,6999478,63,5357645,6999478,5357708,1.306,True
+m,letras sem sentido,'z',1,4655144,532,4303,frequente,0,4655144,0,4655144,4655144,4655144,1.0,True
+m,letras sem sentido,'zq',2,4655144,532,6,raro,0,4658927,1,4659441,4658927,4659442,1.0,True
+m,letras sem sentido,'zqxj',4,4655144,532,0,ausente,0,4657893,3,4659445,4657893,4659448,1.0,True
+m,letras sem sentido,'zqxjkvbw',8,4655144,532,0,ausente,0,4655816,7,4659445,4655816,4659452,0.999,True
+m,letras sem sentido,'zqxjkvbwpfmgylhd',16,4655144,532,0,ausente,0,4651670,15,4659380,4651670,4659395,0.998,True
+m,letras sem sentido,'zqxjkvbwpfmgylhdzqxjkvbwpfmgylhd',32,4655144,532,0,ausente,0,4643532,31,4659128,4643532,4659159,0.997,True
+m,letras sem sentido,'zqxjkvbwpfmgylhdzqxjkvbwpfmgylhdzqxjkvbwpfmgylhdzqxjkvbwpfmgylhd',64,4655144,532,0,ausente,0,4627766,63,4658210,4627766,4658273,0.993,True

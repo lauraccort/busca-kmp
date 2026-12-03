@@ -16,7 +16,6 @@ CADASTRO = "cadastro.json"
 PASTA_REPOS = "repos"
 
 
-# ---------------------------------------------------------------- cadastro
 def ler_cadastro():
     if not os.path.exists(CADASTRO):
         return []
@@ -25,7 +24,6 @@ def ler_cadastro():
 
 
 def salvar_cadastro(repos):
-    # grava num arquivo temporário e troca: se der erro no meio, o antigo fica intacto
     tmp = CADASTRO + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(repos, f, indent=2, ensure_ascii=False)
@@ -33,7 +31,6 @@ def salvar_cadastro(repos):
 
 
 def apagar_pasta(caminho):
-    # no Windows, o git deixa arquivos somente-leitura; isto permite apagá-los
     def forcar(func, path, _):
         os.chmod(path, stat.S_IWRITE)
         func(path)
@@ -69,9 +66,9 @@ def comando_add(url):
                            capture_output=True, text=True)
         if r.returncode != 0:
             if os.path.exists(destino):
-                apagar_pasta(destino)             # remove o clone incompleto
+                apagar_pasta(destino)             
             print(f"Erro ao clonar: {r.stderr.strip()}")
-            return 1                              # cadastro não foi alterado
+            return 1                              
 
     repos.append({"id": repo_id, "url": f"https://github.com/{dono}/{nome}",
                   "pasta": destino, "commit": commit_atual(destino)})
@@ -89,7 +86,6 @@ def comando_list():
     return 0
 
 
-# ---------------------------------------------------------------- busca
 def comando_search(padrao, algoritmo, quieto=False):
     if padrao == "":
         print("Erro: o padrão não pode ser vazio.")
@@ -98,7 +94,6 @@ def comando_search(padrao, algoritmo, quieto=False):
         print("Erro: o padrão não pode conter quebras de linha.")
         return 2
 
-    # pré-processamento: UMA vez por consulta, reutilizado em todos os arquivos
     if algoritmo == "kmp":
         pi, comp_pre = prefix_function(padrao)
         buscar = lambda texto: kmp_search(padrao, texto, pi)
@@ -118,7 +113,7 @@ def comando_search(padrao, algoritmo, quieto=False):
         ignorados_total += sum(ignorados.values())
         total_repo = 0
 
-        for caminho, texto in arquivos:          # cada arquivo é independente
+        for caminho, texto in arquivos:          
             posicoes, c = buscar(texto)
             comp_busca += c
             if posicoes:
@@ -132,7 +127,7 @@ def comando_search(padrao, algoritmo, quieto=False):
 
     print()
     for repo_id, total, _ in totais_repo:
-        print(f"Total {repo_id}: {total}")              # inclusive quando é 0
+        print(f"Total {repo_id}: {total}")              
     print(f"Total geral: {total_geral}")
     print()
     print(f"Arquivos pesquisados: {pesquisados}")
@@ -145,9 +140,8 @@ def comando_search(padrao, algoritmo, quieto=False):
     return 0
 
 
-# ---------------------------------------------------------------- main
 def main():
-    sys.stdout.reconfigure(encoding="utf-8", errors="replace")   # acentos no Windows
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")   
     parser = argparse.ArgumentParser(prog="busca")
     sub = parser.add_subparsers(dest="comando", required=True)
 

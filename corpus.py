@@ -13,7 +13,7 @@ def listar_arquivos(repo_dir):
         check=True,
     )
     caminhos = []
-    for bruto in resultado.stdout.split(b"\x00"):   # -z separa os nomes por \0
+    for bruto in resultado.stdout.split(b"\x00"):  
         if bruto:
             caminhos.append(os.fsdecode(bruto))
     return caminhos
@@ -22,14 +22,14 @@ def listar_arquivos(repo_dir):
 def ler_texto(caminho):
     """Devolve (texto, None) se der para ler, ou (None, motivo) se for ignorado."""
     try:
-        info = os.lstat(caminho)          # lstat NÃO segue links simbólicos
+        info = os.lstat(caminho)          
     except OSError:
         return None, "erro de leitura"
     if not stat.S_ISREG(info.st_mode):
         return None, "não regular (link simbólico)"
 
     try:
-        with open(caminho, "rb") as f:    # lê os BYTES, sem decodificar ainda
+        with open(caminho, "rb") as f:    
             dados = f.read()
     except OSError:
         return None, "erro de leitura"
@@ -40,7 +40,7 @@ def ler_texto(caminho):
         texto = dados.decode("utf-8")
     except UnicodeDecodeError:
         return None, "não UTF-8"
-    if texto.startswith("\ufeff"):        # remove o BOM, se houver
+    if texto.startswith("\ufeff"):        
         texto = texto[1:]
     return texto, None
 

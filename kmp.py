@@ -43,13 +43,11 @@ def kmp_search(pattern, text, pi):
 
 
 if __name__ == "__main__":
-    # 1) Contagem exata num exemplo pequeno
     pi, pre = prefix_function("ABA")
     occ, busca = kmp_search("ABA", "ABABABA", pi)
-    print("KMP     :", occ, "pré =", pre, "busca =", busca)        # pré = 2, busca = 7
-    print("Ingênuo :", naive_search("ABA", "ABABABA"))              # ([0, 2, 4], 11)
+    print("KMP     :", occ, "pré =", pre, "busca =", busca)       
+    print("Ingênuo :", naive_search("ABA", "ABABABA"))             
 
-    # 2) Pior caso do ingênuo: texto "aaaa...a", padrão "aaaaaaaaab"
     n, m = 200, 10
     texto = "a" * n
     padrao = "a" * (m - 1) + "b"
@@ -59,7 +57,6 @@ if __name__ == "__main__":
     print(f"Pior caso: ingênuo = {c_naive}  (teoria: (n-m+1)*m = {(n - m + 1) * m})")
     print(f"           KMP     = {pre} + {busca}  (limites: 2(m-1) = {2 * (m - 1)}, 2n = {2 * n})")
 
-    # 3) Os dois algoritmos continuam achando as mesmas ocorrências
     testes = [("ABA", "ABABABA"), ("aa", "aaaaa"), ("AABAAA", "AABAABAAAA"),
               ("ação", "Configuração: ação"), ("xyz", "")]
     for padrao, texto in testes:

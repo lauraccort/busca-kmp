@@ -18,5 +18,5 @@ def naive_search(pattern, text):
 
 
 if __name__ == "__main__":
-    print(naive_search("ABA", "ABABABA"))   # esperado: ([0, 2, 4], 11)
-    print(naive_search("abcd", "abc"))      # esperado: ([], 0)
+    print(naive_search("ABA", "ABABABA"))   
+    print(naive_search("abcd", "abc"))      
